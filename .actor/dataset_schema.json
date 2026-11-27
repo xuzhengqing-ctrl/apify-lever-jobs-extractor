@@ -1,0 +1,25 @@
+{
+  "actorSpecification": 1,
+  "title": "Lever Job Listings",
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "companyBoard",
+          "title",
+          "location",
+          "workplaceType",
+          "department",
+          "team",
+          "commitment",
+          "createdAt",
+          "jobUrl"
+        ]
+      },
+      "display": {
+        "component": "table"
+      }
+    }
+  }
+}

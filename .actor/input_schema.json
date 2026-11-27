@@ -1,0 +1,68 @@
+{
+  "title": "Lever Jobs Board Extractor Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "companyBoards": {
+      "title": "Company Boards or Lever URLs",
+      "type": "array",
+      "description": "List of Lever company slugs (e.g., palantir, zoox, plaid, spotify) or full jobs.lever.co / jobs.eu.lever.co URLs.",
+      "editor": "stringList",
+      "default": ["palantir", "zoox", "plaid", "spotify"],
+      "prefill": ["palantir", "zoox", "plaid", "spotify"]
+    },
+    "keyword": {
+      "title": "Job Keyword",
+      "type": "string",
+      "description": "Optional keyword to match in job title, department, team, or description (e.g., AI, Engineer, Sales).",
+      "editor": "textfield",
+      "default": ""
+    },
+    "location": {
+      "title": "Location Filter",
+      "type": "string",
+      "description": "Optional location filter (e.g., Remote, New York, San Francisco, London).",
+      "editor": "textfield",
+      "default": ""
+    },
+    "department": {
+      "title": "Department or Team Filter",
+      "type": "string",
+      "description": "Optional department or team filter (e.g., Engineering, Product, Sales, Operations).",
+      "editor": "textfield",
+      "default": ""
+    },
+    "workplaceType": {
+      "title": "Workplace Type",
+      "type": "string",
+      "description": "Filter openings by workplace arrangement.",
+      "editor": "select",
+      "default": "All",
+      "enum": ["All", "remote", "hybrid", "onsite"],
+      "enumTitles": ["All Workplace Types", "Remote", "Hybrid", "On-site"]
+    },
+    "commitment": {
+      "title": "Commitment Filter",
+      "type": "string",
+      "description": "Optional commitment filter (e.g., Full-time, Part-time, Intern, Contract).",
+      "editor": "textfield",
+      "default": ""
+    },
+    "includeDescription": {
+      "title": "Include Job Description",
+      "type": "boolean",
+      "description": "Include cleaned plain-text job descriptions and requirements for each opening.",
+      "editor": "checkbox",
+      "default": true
+    },
+    "maxItems": {
+      "title": "Maximum Jobs to Extract",
+      "type": "integer",
+      "description": "Maximum number of job records to output across all selected boards.",
+      "editor": "number",
+      "default": 100,
+      "minimum": 1,
+      "maximum": 10000
+    }
+  }
+}
